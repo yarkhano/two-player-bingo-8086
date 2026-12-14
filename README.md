@@ -643,19 +643,6 @@ game_loop:                                   (line 765)
 | How does CountLines check a line? | AND of 5 marks (0/1) = 1 only if all 5 are XX. |
 | Why is the scoreboard reset every run? | Data lives only in memory; file handling is outside this project. |
 
----
-
-## 12. Team and contribution
-
-| Member | Enrollment no. | Parts |
-|---|---|---|
-| Muhammad Ehsan | 01-135232-057 | Data segment, `NextRandom`, `Shuffle`, `SortCalled` |
-| Raja Abdulrehman | 01-135232-081 | `main`, game loop, `FlushKeys`, `ReadNum`, `MarkBoth`, `CheckCalled` |
-| Noorullah | 01-135232-079 | `CalcOffset`, `PutChar`, `PrintText`, `PrintNum`, `DrawCard`, `DrawMark`, `CountLines`, `ShowCalled`, `ShowStatus` |
-
-Every member commits their own parts from their own GitHub account.
-
----
 
 ## 13. Project structure
 

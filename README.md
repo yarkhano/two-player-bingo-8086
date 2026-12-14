@@ -123,7 +123,6 @@ Search the code for the tag (for example `[R3-SIGNED]`) to jump to each one.
 
 ---
 
-## 4. Viva guide: each requirement explained
 
 ### R1: Memory output (video memory B800h)
 

@@ -1,7 +1,29 @@
 # Two-Player Bingo Game (8086 Assembly)
 
-A two-player **Bingo** game written in **8086 assembly** for **emu8086**.
-Everything on screen is drawn by writing directly into **video memory (B800h)**, and the game is played with the keyboard.
+## Introduction
+
+Our project is a **Two-Player Bingo Game** in **8086 assembly language**, built in **emu8086**.
+
+**draws on the text screen through video memory (B800h)** and **reacts to the keyboard**.
+
+**The game:** each player gets a **5×5 card** with the numbers **1 to 25** in random order. Players take turns typing a number. That number becomes **XX on both cards**. Five XX in a **row, column or diagonal** make **one line**, and the first player to complete **5 lines** wins (**BINGO!**).
+
+**Requirements:** our game covers all of **R1 to R8**:
+
+| Req | How our game meets it |
+|---|---|
+| **R1** | Everything is written directly to **B800h**. We calculate the offset ourselves: `(row × 80 + column) × 2`. |
+| **R2** | All data is in the **data segment**, reached with **direct**, **register-indirect** and **indexed** addressing. |
+| **R3** | **JA / JB** for unsigned values (ASCII codes, numbers 1 to 25) and **JG / JL** for the signed lead between the players. |
+| **R4** | A **main game loop**, a **nested loop** to draw the cards, and **JMP** to change the state to game over. |
+| **R5** | A **bubble sort** of the called numbers, using a **swapped flag**. |
+| **R6** | **17 procedures**. `DrawCard` and `CountLines` take **stack parameters** and use **local variables**. |
+| **R7** | Numbers are converted to **ASCII digits**, and each key is checked by its **ASCII code**. |
+| **R8** | Our **memory map** and a worked physical address (**B8290h**) are in the report and in [section 8](#8-memory-map-r8). |
+
+Only the **service calls allowed in the manual** are used (INT 10h, INT 16h, INT 21h). Everything else is our own code.
+
+---
 
 | | |
 |---|---|
